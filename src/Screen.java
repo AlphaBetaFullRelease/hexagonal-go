@@ -44,11 +44,55 @@ public class Screen extends JPanel implements MouseListener {
             g.drawLine((int) (50 + triLength / 2 * i), (int) (300 - triLength * i), (int) (175 + triLength * i), 550);
             g.drawLine((int) (425 - triLength * i), 50, (int) (550 - triLength / 2 * i), (int) (300 + triLength * i));
         }
+
+        // draw stones
+        for (int i = 0; i < game.getSideLength() * 2 - 1; i++) {
+            for (int j = 0; j < game.getSideLength() * 2 - 1; j++) {
+                int stone = game.getStone(i, j);
+
+                if (stone == 1) {
+                    int[] point = convertGameCoordsToScreenCoords(i, j);
+                    g.setColor(Color.BLACK);
+                    g.fillArc(point[0] - 10, point[1] - 10, 20, 20, 0, 360);
+                } else if (stone == 2) {
+                    int[] point = convertGameCoordsToScreenCoords(i, j);
+                    g.setColor(Color.WHITE);
+                    g.fillArc(point[0] - 10, point[1] - 10, 20, 20, 0, 360);
+                }
+            }
+        }
+    }
+
+    private int[] convertScreenCoordsToGameCoords(int x, int y) {
+        int sideLength = game.getSideLength();
+        double triLength = 250.0 / (sideLength - 1);
+        int[] point = new int[2];
+
+        point[1] = (int) ((y - (50 - triLength / 2)) / triLength);
+        point[0] = (int) ((x - (50 - triLength / 2) - ((4 - point[1]) / 2 * triLength)) / triLength);
+
+        return point;
+    }
+
+    private int[] convertGameCoordsToScreenCoords(int x, int y) {
+        int sideLength = game.getSideLength();
+        double triLength = 250.0 / (sideLength - 1);
+        int[] point = new int[2];
+
+        point[0] = (int) (x * triLength + (50 - triLength / 2) + ((4 - y) * triLength / 2) + triLength / 2);
+        point[1] = (int) (y * triLength + (50 - triLength / 2) + triLength / 2);
+
+        return point;
     }
 
     @Override
     public void mouseClicked(MouseEvent e) {
-
+        // place a stone
+        // but first, we need to find out what intersection we're nearest to!
+        int[] point = convertScreenCoordsToGameCoords(e.getX(), e.getY());
+        game.placeStone(point[0], point[1]);
+        System.out.println(point[0] + " " + point[1]);
+        repaint();
     }
 
     @Override

@@ -3,6 +3,7 @@ import java.util.Arrays;
 public class Game {
     private int[][] board;
     private int sideLength;
+    private int player; // 1 or 2
 
     public Game(Size size) {
         // setting up the board
@@ -27,19 +28,30 @@ public class Game {
                 }
             }
         }
+
+        player = 1;
     }
 
     public int getStone(int row, int col) {
         return board[row][col];
     }
 
-    public boolean placeStone(int row, int col, int player) {
+    public boolean placeStone(int row, int col) {
+        if (row < 0 || row >= board.length || col < 0 || col >= board[0].length) {
+            return false;
+        }
+
         if (board[row][col] == 0) {
             board[row][col] = player;
+            swapPlayer();
             return true;
         } else {
             return false;
         }
+    }
+
+    private void swapPlayer() {
+        player = (player == 1) ? 2 : 1;
     }
 
     public int getSideLength() {
