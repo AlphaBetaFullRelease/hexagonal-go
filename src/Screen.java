@@ -15,7 +15,7 @@ public class Screen extends JPanel implements MouseListener {
         this.addMouseListener(this);
         this.setFocusable(true);
 
-        this.game = new Game(Game.Size.LARGE);
+        this.game = new Game(Game.Size.SMALL);
     }
 
     @Override
@@ -69,22 +69,7 @@ public class Screen extends JPanel implements MouseListener {
         int[] point = new int[2];
 
         point[1] = (int) ((y - (50 - triLength / 2)) / triLength);
-        int base = (int) (175 - point[1] * triLength / 2);
-        int i = 0;
-        while (i < 50 /* arbitrarily large, should be out of bounds of the screen */) {
-            // I hate this. I tried to make this purely algebraic. I'm sure it's possible, but I seriously struggled to get it perfect. So it's this instead.
-            if (Math.abs(x - (base + i * triLength)) < triLength / 2) {
-                break;
-            }
-
-            if (Math.abs(x - (base - i * triLength)) < triLength / 2) {
-                i = -i;
-                break;
-            }
-
-            i++;
-        }
-        point[0] = i;
+        point[0] = (int) ((x - (50 - triLength / 2) - (2 * (4 - point[1]) / triLength) - triLength / 2 - (125 - point[1] * triLength / 2)) / triLength + 0.5);
 
         return point;
     }

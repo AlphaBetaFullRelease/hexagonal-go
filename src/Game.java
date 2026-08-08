@@ -44,6 +44,10 @@ public class Game {
         if (board[row][col] == 0) {
             board[row][col] = player;
             swapPlayer();
+
+            // TODO: Check liberties
+            // If a group of stones is killed after a move, the group must be adjacent to the most recently placed stone.
+            // Thus, we only need to check the liberties of the up to 6 groups adjacent to the last stone
             return true;
         } else {
             return false;
